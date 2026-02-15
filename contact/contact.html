@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Mostafa Shaaban</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { themeBlack: '#050505', themeLime: '#ccff00', themeGray: '#1a1a1a' },
+                    fontFamily: { head: ['Oswald', 'sans-serif'], body: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .contact-card {
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #ccff00;
+            background: rgba(204, 255, 0, 0.03);
+        }
+        .contact-icon {
+            transition: all 0.4s ease;
+        }
+        .contact-card:hover .contact-icon {
+            color: #ccff00;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-themeBlack text-gray-200 font-body overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <nav class="fixed w-full z-50 bg-themeBlack/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="../index.html" class="font-head text-2xl font-bold uppercase text-white">
+                Mostafa<span class="text-themeLime">.</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-bold tracking-widest uppercase">
+                <a href="../index.html" class="hover:text-themeLime transition">Home</a>
+                <a href="../portfolio/portfolio.html" class="hover:text-themeLime transition">Work</a>
+                <a href="../about/about.html" class="hover:text-themeLime transition">About</a>
+                <a href="contact.html" class="text-themeLime">Contact</a>
+            </div>
+            </div>
+    </nav>
+
+    <section class="pt-40 pb-20 container mx-auto px-6">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h1 class="font-head text-5xl md:text-7xl font-bold uppercase text-white mb-6">
+                Let's <span class="text-themeLime">Collaborate.</span>
+            </h1>
+            <p class="text-gray-400 text-lg">Ready to start your next project? Reach out through any of the channels below.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            
+            <a href="tel:01097767334" class="contact-card bg-[#0a0a0a] p-8 flex flex-col items-center text-center group">
+                <div class="w-16 h-16 rounded-full bg-[#151515] flex items-center justify-center mb-6 contact-icon text-gray-400">
+                    <i class="ph-fill ph-phone text-3xl"></i>
+                </div>
+                <h3 class="font-head text-xl text-white uppercase mb-2">Phone Call</h3>
+                <p class="text-gray-500 font-mono text-sm tracking-widest">01097767334</p>
+                <span class="mt-4 text-themeLime text-xs uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition">Call Now</span>
+            </a>
+
+            <a href="https://wa.me/201552570126" target="_blank" class="contact-card bg-[#0a0a0a] p-8 flex flex-col items-center text-center group">
+                <div class="w-16 h-16 rounded-full bg-[#151515] flex items-center justify-center mb-6 contact-icon text-gray-400">
+                    <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+                </div>
+                <h3 class="font-head text-xl text-white uppercase mb-2">WhatsApp</h3>
+                <p class="text-gray-500 font-mono text-sm tracking-widest">01552570126</p>
+                <span class="mt-4 text-themeLime text-xs uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition">Chat Now</span>
+            </a>
+
+            <a href="https://www.facebook.com/mostafa.shaaban.46557" target="_blank" class="contact-card bg-[#0a0a0a] p-8 flex flex-col items-center text-center group">
+                <div class="w-16 h-16 rounded-full bg-[#151515] flex items-center justify-center mb-6 contact-icon text-gray-400">
+                    <i class="ph-fill ph-facebook-logo text-3xl"></i>
+                </div>
+                <h3 class="font-head text-xl text-white uppercase mb-2">Facebook</h3>
+                <p class="text-gray-500 text-sm">Mostafa Shaaban</p>
+                <span class="mt-4 text-themeLime text-xs uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition">Visit Profile</span>
+            </a>
+
+            <a href="https://www.instagram.com/white_weddings_eg" target="_blank" class="contact-card bg-[#0a0a0a] p-8 flex flex-col items-center text-center group lg:col-span-1.5">
+                <div class="w-16 h-16 rounded-full bg-[#151515] flex items-center justify-center mb-6 contact-icon text-gray-400">
+                    <i class="ph-fill ph-instagram-logo text-3xl"></i>
+                </div>
+                <h3 class="font-head text-xl text-white uppercase mb-2">White Weddings</h3>
+                <p class="text-gray-500 text-sm">@white_weddings_eg</p>
+                <span class="mt-4 text-themeLime text-xs uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition">Business Account</span>
+            </a>
+
+            <a href="https://www.instagram.com/m.shaaban_21" target="_blank" class="contact-card bg-[#0a0a0a] p-8 flex flex-col items-center text-center group lg:col-span-1.5">
+                <div class="w-16 h-16 rounded-full bg-[#151515] flex items-center justify-center mb-6 contact-icon text-gray-400">
+                    <i class="ph-fill ph-user-circle text-3xl"></i>
+                </div>
+                <h3 class="font-head text-xl text-white uppercase mb-2">Personal</h3>
+                <p class="text-gray-500 text-sm">@m.shaaban_21</p>
+                <span class="mt-4 text-themeLime text-xs uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition">Follow Me</span>
+            </a>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-themeBlack py-8 text-center mt-auto">
+        <p class="text-gray-600 text-[10px] uppercase tracking-widest">&copy; 2026 Mostafa Shaaban.</p>
+    </footer>
+
+</body>
+</html>

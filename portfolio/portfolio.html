@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Mostafa Shaaban</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        themeBlack: '#050505', 
+                        themeDark: '#0a0a0a',
+                        themeLime: '#ccff00',
+                    },
+                    fontFamily: { 
+                        head: ['Oswald', 'sans-serif'], 
+                        body: ['Montserrat', 'sans-serif'] 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+
+        .grid-item { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sub-filter-bar { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.5s ease; }
+        .sub-filter-bar.open { max-height: 200px; opacity: 1; margin-top: 1.5rem; }
+        
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: white; border: 1px solid rgba(255,255,255,0.1);
+            width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s; z-index: 60;
+        }
+        .nav-btn:hover { background: #ccff00; color: black; border-color: #ccff00; }
+        .nav-btn.prev { left: 20px; }
+        .nav-btn.next { right: 20px; }
+    </style>
+</head>
+<body class="bg-themeBlack text-gray-300 font-body antialiased selection:bg-themeLime selection:text-black overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-themeBlack/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="../index.html" class="font-head text-2xl font-bold uppercase text-white">
+                Mostafa<span class="text-themeLime">.</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-bold tracking-widest uppercase">
+                <a href="../index.html" class="hover:text-themeLime transition">Home</a>
+                <a href="portfolio.html" class="text-themeLime border-b border-themeLime">Work</a>
+                <a href="../about/about.html" class="hover:text-themeLime transition">About</a>
+                <a href="../contact/contact.html" class="hover:text-themeLime transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-screen pt-32 pb-20 container mx-auto px-6 md:px-12">
+        <div class="max-w-4xl mb-12">
+            <h1 class="font-head text-5xl md:text-7xl font-bold text-white uppercase mb-6 tracking-tighter">
+                Portfolio<span class="text-themeLime">.</span>
+            </h1>
+            
+            <div class="flex flex-wrap gap-x-6 gap-y-3 font-head font-medium text-xs tracking-[0.2em] uppercase border-b border-white/10 pb-4">
+                <button onclick="filterMain('all')" class="main-btn text-themeLime" data-filter="all">All</button>
+                <button onclick="filterMain('photos')" class="main-btn text-gray-500 hover:text-white" data-filter="photos">Photos</button>
+                <button onclick="filterMain('reels')" class="main-btn text-gray-500 hover:text-white" data-filter="reels">Reels</button>
+                <button onclick="filterMain('events')" class="main-btn text-gray-500 hover:text-white" data-filter="events">Events</button>
+                <button onclick="filterMain('weddings')" class="main-btn text-gray-500 hover:text-white" data-filter="weddings">Weddings</button>
+                <button onclick="filterMain('bts')" class="main-btn text-gray-500 hover:text-white" data-filter="bts">Behind Scene</button>
+            </div>
+
+            <div id="photosSubBar" class="sub-filter-bar flex flex-wrap gap-x-6 gap-y-2 font-head font-medium text-[10px] tracking-[0.2em] uppercase text-gray-400">
+                <span class="text-themeLime">/ Select:</span>
+                <button onclick="filterSub('photos', 'all')" class="sub-btn active text-white" data-sub="all">All Photos</button>
+                <button onclick="filterSub('photos', 'gamex')" class="sub-btn hover:text-white" data-sub="gamex">Game X</button>
+                <button onclick="filterSub('photos', 'lifetime')" class="sub-btn hover:text-white" data-sub="lifetime">Life Time</button>
+                <button onclick="filterSub('photos', 'wedding-pix')" class="sub-btn hover:text-white" data-sub="wedding-pix">Wedding Photography</button>
+            </div>
+
+            <div id="weddingsSubBar" class="sub-filter-bar flex flex-wrap gap-x-6 gap-y-2 font-head font-medium text-[10px] tracking-[0.2em] uppercase text-gray-400">
+                <span class="text-themeLime">/ Type:</span>
+                <button onclick="filterSub('weddings', 'all')" class="sub-btn active text-white" data-sub="all">All Weddings</button>
+                <button onclick="filterSub('weddings', 'party')" class="sub-btn hover:text-white" data-sub="party">Party</button>
+                <button onclick="filterSub('weddings', 'preps')" class="sub-btn hover:text-white" data-sub="preps">Preparations</button>
+                <button onclick="filterSub('weddings', 'promo')" class="sub-btn hover:text-white" data-sub="promo">Promo</button>
+                <button onclick="filterSub('weddings', 'sessions')" class="sub-btn hover:text-white" data-sub="sessions">Sessions</button>
+                <button onclick="filterSub('weddings', 'setup')" class="sub-btn hover:text-white" data-sub="setup">Setup</button>
+            </div>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div class="flex justify-center mt-20">
+            <button id="loadMoreBtn" onclick="renderNextPage()" class="border border-white/20 text-white px-8 py-3 uppercase font-head tracking-[0.2em] text-xs hover:bg-themeLime hover:text-black transition-all">
+                Load More
+            </button>
+        </div>
+    </main>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center backdrop-blur-md">
+        <button class="absolute top-5 right-5 text-white/50 hover:text-white transition z-[70]" onclick="closeLightbox()"><i class="ph ph-x text-4xl"></i></button>
+        <button class="nav-btn prev" onclick="changeSlide(-1)"><i class="ph ph-caret-left text-2xl"></i></button>
+        <button class="nav-btn next" onclick="changeSlide(1)"><i class="ph ph-caret-right text-2xl"></i></button>
+        <div class="relative w-full h-full p-4 flex items-center justify-center" onclick="if(event.target === this) closeLightbox()">
+            <img id="lightboxImg" class="max-w-full max-h-full object-contain hidden">
+            <video id="lightboxVideo" controls class="max-w-full max-h-full hidden outline-none"></video>
+            <div id="lightboxLoader" class="absolute w-10 h-10 border-2 border-themeLime border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    </div>
+
+  <script>
+    // ==========================================
+    // 1. DATA CONFIGURATION
+    // ==========================================
+    const MEDIA_DATA = [
+        
+
+        // --- EVENTS ---
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165116/gamex_s5mddi.mp4' },
+		{ type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165609/lifrtime_7_q7hkuz.mp4' },
+		{ type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1769526734/2_sbro3d.mp4' },
+		{ type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170042/Sessions_2_s4fhsq.mp4' },
+		{ type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771168814/lifrtime_4_aaf6by.mp4' },
+		 { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165180/gamex_1_m0fwwn.mp4', title: 'Game X' },
+		{ type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165418/class_1_yitexu.mp4', title: 'Class 2000' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771168728/class_2_zuvalp.mp4' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165497/f_1_hcgmdx.mp4', title: 'Fremir' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165577/f_2_entr6k.mp4' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165096/lifrtime_8_eu484z.mp4', title: 'Life Time' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165263/lifrtime_2_i3qqzz.mp4' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165330/lifrtime_1_b0sja3.mp4' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771165621/lifrtime_6_ym4gve.mp4' },
+        { type: 'video', cat: 'events', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771167484/lifrtime_3_bi7n8d.mp4' },
+		
+		// --- REELS ---
+        { type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771167430/1005_etdqcf.mp4' },
+        { type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771167166/mo_last_ipvaed.mp4' },
+        { type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771168382/lifrtime_5_apdn5h.mp4' },
+        { type: 'video', cat: 'reels', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771172062/Sneakfix_kejty2.mp4' },
+        
+		
+		// --- WEDDINGS: PARTY ---
+        { type: 'video', cat: 'weddings', sub: 'party', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1769528717/6_ddruck.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'party', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1769529524/Daily_Snaps_p6eob5.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'party', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1769528694/The_Party_dqdjbq.mp4' },
+
+        // --- WEDDINGS: PREPS ---
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169153/Preparations_1_ipfv88.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169073/Preparations_2_mnelld.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169104/Preparations_3_rvm52x.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169126/Preparations_4_vr10er.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169062/Preparations_5_b7lezv.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169031/Preparations_6_nesttn.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169054/Preparations_7_ltdz6q.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169155/Preparations_8_osdcer.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169368/Preparations_9_yf5ymc.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169056/Preparations_10_qrmlt1.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'preps', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169127/Preparations_11_ll5jdu.mp4' },
+
+        // --- WEDDINGS: PROMO ---
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170030/promo_1_up2s7x.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169975/promo_2_s8u2mu.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169993/promo_3_vnqyko.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169922/promo_4_fvjfkp.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169867/promo_5_uctujv.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'promo', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771169846/promo_6_e9xsgj.mp4' },
+
+        // --- WEDDINGS: SESSIONS ---
+        { type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170075/Sessions_1_p66pgg.mp4' },
+        
+        { type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170081/Sessions_3_hirxqs.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170075/Sessions_4_fexkzm.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170066/Sessions_5_rbizm7.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'sessions', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170075/Sessions_6_wgaruj.mp4' },
+
+        // --- WEDDINGS: SETUP ---
+        { type: 'video', cat: 'weddings', sub: 'setup', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170102/Setup_1_qjr5ya.mp4' },
+        { type: 'video', cat: 'weddings', sub: 'setup', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771170098/Setup_2_x5nhqk.mp4' },
+		
+       // --- BEHIND THE SCENES ---
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164709/be_1_shupy0.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164478/be_3_rto0ga.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164516/be_13_jwxrlt.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164522/be_2_lrege6.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164573/be_4_mesfki.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164581/be_8_srowe4.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164625/be_7_csgvco.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164647/be_5_s5ejkq.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164647/be_6_jnqpc1.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164715/be_9_ohq4h3.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164739/be_10_vlldtr.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164795/be_14_hdyw4z.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164808/be_11_dfjnzh.mp4' },
+        { type: 'video', cat: 'bts', url: 'https://res.cloudinary.com/dlvgjhuxv/video/upload/v1771164845/be_12_zpyhhd.mp4' },
+
+        // --- PHOTOS: GAME X (Mixed) ---
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166928/gamex_11_td4dl2.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166933/gamex_4_hwq8su.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166935/gamex_2_a1baik.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166939/gamex_12_fe8sfq.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166942/gamex_3_ionyhm.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166942/gamex_5_kfaym4.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166946/gamex_7_cgnmbd.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166946/gamex_8_lduxjj.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166947/gamex_6_lcv4x3.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166950/gamex_13_n4uakg.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166975/gamex_10_y32avw.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167043/gamex_14_dghynn.webp' },
+        { type: 'image', cat: 'photos', sub: 'gamex', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167044/gamex_9_vxy1ja.webp' },
+
+        // --- PHOTOS: LIFE TIME ---
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168947/lifetime_2_yvdlsy.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168949/lifetime_1_y4f3pu.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168949/lifetime_6_iy0cjv.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168953/lifetime_3_apekwm.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168954/lifetime_7_jklpku.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168956/lifetime_5_qzr1lw.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168957/lifetime_19_hrw5p8.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168958/lifetime_11_i3atol.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168958/lifetime_9_tb09hu.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168959/lifetime_14_udpz6v.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168961/lifetime_13_adzs1z.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168961/lifetime_4_ywclc0.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168963/lifetime_10_rps7ur.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168963/lifetime_15_t2bnz8.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168964/lifetime_16_unz1mm.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168969/lifetime_18_ykmtqx.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168971/lifetime_17_wiekzt.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771168972/lifetime_12_oqm1j8.webp' },
+        { type: 'image', cat: 'photos', sub: 'lifetime', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771169001/lifetime_8_elvm63.webp' },
+
+        // --- PHOTOS: WEDDING PIX ---
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166950/wedding_10_yrwja2.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166952/wedding_1_rvvccf.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166954/wedding_12_uifxjh.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166957/wedding_15_upwbxh.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166961/wedding_13_lore0n.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166962/wedding_11_dvu6ch.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166962/wedding_16_q8cnsy.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166966/wedding_17_vggybw.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166966/wedding_19_y4bgjv.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166971/wedding_18_pyymro.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166971/wedding_2_ke2pek.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166972/wedding_20_qzxzsi.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166974/wedding_22_s1ezok.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166977/wedding_26_hn7gpu.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166978/wedding_21_tmcpxe.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166978/wedding_23_zdtisi.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166980/wedding_28_nugjph.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166981/wedding_25_mpba7s.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166983/wedding_24_rsajqk.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166986/wedding_29_gryrtl.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166988/wedding_30_visk1d.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166990/wedding_31_z9ifa0.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166990/wedding_32_nphf0k.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166990/wedding_3_jywp2x.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166996/wedding_34_f6gmkq.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166996/wedding_36_zas2z8.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166997/wedding_35_octhx4.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166997/wedding_37_iy5zyg.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771166999/wedding_33_r7lyea.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167003/wedding_38_eanwtj.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167003/wedding_39_pbkee9.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167005/wedding_27_qrzdos.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167007/wedding_41_oy07hy.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167008/wedding_4_ysl6gp.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167010/wedding_42_osajvd.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167014/wedding_40_djridu.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167017/wedding_46_m2bzlp.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167020/wedding_44_y9qmfz.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167020/wedding_47_zjdlzv.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167021/wedding_45_bxekxa.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167023/wedding_48_cpr94c.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167024/wedding_49_zpwxt5.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167025/wedding_43_zxb7n2.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167027/wedding_5_vcyzgq.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167028/wedding_8_y5nnbj.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167033/wedding_6_wax5fr.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167034/wedding_7_enopll.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167036/wedding_50_xbrkgx.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167046/wedding_14_bpgwfi.webp' },
+        { type: 'image', cat: 'photos', sub: 'wedding-pix', url: 'https://res.cloudinary.com/dlvgjhuxv/image/upload/v1771167047/wedding_9_dgjnhm.webp' },
+    ];
+
+    // ==========================================
+    // 2. LOGIC & OBSERVATION (ROBUST LOADER FIX)
+    // ==========================================
+    let currentFilter = { main: 'all', sub: 'all' };
+    let itemsPerPage = 12;
+    let displayedCount = 0;
+    let filteredList = [];
+    let activeIndex = 0;
+    
+    // --- المراقب الذكي (نسخة الإصلاح النهائي) ---
+    const videoObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            
+            if (entry.isIntersecting) {
+                // 1. منطق التحميل (لو الفيديو لسه معملوش src)
+                if (!video.src && video.dataset.src) {
+                    
+                    // دالة إخفاء اللودر (هنستدعيها في كذا حالة لضمان الإخفاء)
+                    const removeLoader = () => {
+                        const loader = video.parentElement.querySelector('.loader');
+                        if (loader) {
+                            loader.style.opacity = '0'; // نخفيه
+                            setTimeout(() => loader.remove(), 500); // نمسحه من الذاكرة
+                        }
+                        video.classList.remove('opacity-0'); // نظهر الفيديو
+                    };
+
+                    // تعيين المصدر
+                    video.src = video.dataset.src;
+                    video.load();
+
+                    // فحص فوري: هل الفيديو جاهز حالاً؟ (للفيديوهات المحملة مسبقاً)
+                    if (video.readyState >= 3) {
+                        removeLoader();
+                    } else {
+                        // لو لسه، استنى لما يحمل
+                        video.addEventListener('loadeddata', removeLoader);
+                        video.addEventListener('canplay', removeLoader); // أمان إضافي
+                        video.addEventListener('error', removeLoader);   // لو حصل خطأ، شيل اللودر برضه عشان ميعلقش
+                    }
+                }
+
+                // 2. التشغيل
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {});
+                }
+            } else {
+                // الإيقاف عند الخروج من الشاشة
+                video.pause();
+            }
+        });
+    }, { rootMargin: "200px 0px", threshold: 0.1 });
+
+    // Initialize
+    document.addEventListener("DOMContentLoaded", () => {
+        if(typeof MEDIA_DATA !== 'undefined' && MEDIA_DATA.length > 0) {
+            filterMain('all');
+        }
+    });
+
+    function filterMain(cat) {
+        currentFilter.main = cat;
+        currentFilter.sub = 'all';
+        
+        const photosBar = document.getElementById('photosSubBar');
+        const weddingsBar = document.getElementById('weddingsSubBar');
+
+        if(photosBar) photosBar.classList.toggle('open', cat === 'photos');
+        if(weddingsBar) weddingsBar.classList.toggle('open', cat === 'weddings');
+
+        document.querySelectorAll('.main-btn').forEach(btn => {
+            const active = btn.dataset.filter === cat;
+            btn.classList.toggle('text-themeLime', active);
+            btn.classList.toggle('text-gray-500', !active);
+        });
+
+        applyFilters();
+    }
+
+    function filterSub(parent, sub) {
+        currentFilter.sub = sub;
+        document.querySelectorAll(`#${parent}SubBar .sub-btn`).forEach(btn => {
+            btn.classList.toggle('text-white', btn.dataset.sub === sub);
+            btn.classList.toggle('active', btn.dataset.sub === sub);
+        });
+        applyFilters();
+    }
+
+    function applyFilters() {
+        if(typeof MEDIA_DATA !== 'undefined') {
+            filteredList = MEDIA_DATA.filter(item => {
+                const mainMatch = currentFilter.main === 'all' || item.cat === currentFilter.main;
+                const subMatch = currentFilter.sub === 'all' || item.sub === currentFilter.sub;
+                return mainMatch && subMatch;
+            });
+        }
+        displayedCount = 0;
+        document.getElementById('projectsGrid').innerHTML = '';
+        renderNextPage();
+    }
+
+    function renderNextPage() {
+        const grid = document.getElementById('projectsGrid');
+        const nextItems = filteredList.slice(displayedCount, displayedCount + itemsPerPage);
+        
+        nextItems.forEach((item, idx) => {
+            const div = document.createElement('div');
+            
+            // تحديد الأبعاد
+            let aspectRatio = 'aspect-[9/16]'; 
+            let columnSpan = ''; 
+
+            if (item.cat === 'weddings' && item.sub === 'promo') {
+                aspectRatio = 'aspect-[16/9]';
+            } else if (item.type === 'image') {
+                aspectRatio = 'aspect-[4/5]';
+            }
+            
+            div.className = `grid-item group relative overflow-hidden bg-zinc-900 rounded-sm cursor-pointer ${aspectRatio} ${columnSpan}`;
+            
+            // تصميم اللودر (موجود HTML وجاهز)
+            const loaderHTML = `
+                <div class="loader absolute inset-0 z-10 flex flex-col items-center justify-center bg-zinc-900 transition-opacity duration-500 pointer-events-none">
+                    <div class="w-8 h-8 border-2 border-zinc-700 border-t-themeLime rounded-full animate-spin mb-2"></div>
+                </div>
+            `;
+
+            let contentHTML = '';
+
+            if (item.type === 'image') {
+                const previewUrl = item.url.replace('/upload/', '/upload/w_600,q_auto,f_auto/');
+                // للصور: نستخدم onload البسيط
+                contentHTML = `
+                    ${loaderHTML}
+                    <img 
+                        src="${previewUrl}" 
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-700 group-hover:scale-110" 
+                        loading="lazy"
+                        onload="this.parentElement.querySelector('.loader').style.opacity='0'; this.classList.remove('opacity-0');"
+                    >
+                `;
+            } else {
+                // للفيديو: Observer هو اللي هيتعامل مع اللودر
+                const videoPreviewUrl = item.url.replace('/upload/', '/upload/w_600,f_auto,q_auto,vc_auto,du_5,so_0/');
+                
+                contentHTML = `
+                    ${loaderHTML}
+                    <video 
+                        data-src="${videoPreviewUrl}" 
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-700 group-hover:scale-105" 
+                        muted loop playsinline
+                    ></video>
+                    <div class="absolute inset-0 bg-black/10 pointer-events-none"></div>
+                `;
+            }
+
+            if(item.title) {
+                contentHTML += `
+                    <div class="absolute bottom-0 left-0 w-full p-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="text-themeLime font-head text-[10px] uppercase tracking-widest">${item.title}</p>
+                    </div>
+                `;
+            }
+
+            div.innerHTML = contentHTML;
+            
+            // ربط الفيديو بالمراقب
+            if (item.type === 'video' || (item.cat === 'photos' && item.url.includes('.mp4'))) {
+                const vidEl = div.querySelector('video');
+                if(vidEl) videoObserver.observe(vidEl);
+            }
+
+            const globalIndex = displayedCount + idx;
+            div.onclick = () => openLightbox(globalIndex);
+            
+            grid.appendChild(div);
+        });
+
+        displayedCount += nextItems.length;
+        const loadBtn = document.getElementById('loadMoreBtn');
+        if(loadBtn) loadBtn.style.display = displayedCount >= filteredList.length ? 'none' : 'block';
+    }
+
+    // ==========================================
+    // 3. LIGHTBOX LOGIC
+    // ==========================================
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbVid = document.getElementById('lightboxVideo');
+
+    function openLightbox(index) {
+        activeIndex = index;
+        if (!filteredList[activeIndex]) return;
+
+        lb.classList.remove('hidden');
+        setTimeout(() => lb.classList.remove('opacity-0'), 10);
+        
+        updateLightbox();
+        document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+        const item = filteredList[activeIndex];
+        lbImg.classList.add('hidden');
+        lbVid.classList.add('hidden');
+        lbVid.pause();
+        
+        if(item.type === 'image') {
+            lbImg.src = item.url;
+            lbImg.classList.remove('hidden');
+        } else {
+            lbVid.src = item.url;
+            lbVid.classList.remove('hidden');
+            lbVid.play();
+        }
+    }
+
+    function changeSlide(dir) {
+        activeIndex = (activeIndex + dir + filteredList.length) % filteredList.length;
+        updateLightbox();
+    }
+
+    function closeLightbox() {
+        lb.classList.add('opacity-0');
+        document.body.style.overflow = 'auto';
+        setTimeout(() => {
+            lb.classList.add('hidden');
+            lbVid.pause();
+            lbVid.src = '';
+            lbImg.src = '';
+        }, 300);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowRight') changeSlide(1);
+        if(e.key === 'ArrowLeft') changeSlide(-1);
+    });
+</script>
+</body>
+</html>

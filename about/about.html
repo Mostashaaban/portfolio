@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Mostafa Shaaban</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { themeBlack: '#050505', themeLime: '#ccff00', themeGray: '#1a1a1a' },
+                    fontFamily: { head: ['Oswald', 'sans-serif'], body: ['Montserrat', 'sans-serif'] },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .blend-mode { mix-blend-mode: exclusion; }
+        .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.1); color: transparent; }
+        .glow-hover:hover { box-shadow: 0 0 20px rgba(204, 255, 0, 0.3); border-color: #ccff00; }
+    </style>
+</head>
+<body class="bg-themeBlack text-gray-200 font-body overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-themeBlack/90 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="../index.html" class="font-head text-2xl font-bold uppercase text-white">
+                Mostafa<span class="text-themeLime">.</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-bold tracking-widest uppercase">
+                <a href="../index.html" class="hover:text-themeLime transition">Home</a>
+                <a href="../portfolio/portfolio.html" class="hover:text-themeLime transition">Work</a>
+                <a href="../about/about.html" class="hover:text-themeLime transition">About</a>
+                <a href="../contact/contact.html" class="hover:text-themeLime transition">contact</a>
+            </div>
+            </div>
+    </nav>
+
+    <section class="pt-40 pb-20 container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="relative z-10">
+                <h1 class="font-head text-6xl md:text-8xl font-bold uppercase text-white leading-[0.9] mb-8">
+                    More Than <br>
+                    <span class="text-stroke">Just Edits.</span>
+                </h1>
+                <p class="text-gray-400 text-lg leading-relaxed max-w-md border-l-2 border-themeLime pl-6">
+                    I am Mostafa Shaaban. I don't just cut footage; I engineer rhythm and attention. In a world where people scroll in milliseconds, I make them stop.
+                </p>
+                
+                <div class="mt-12 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-themeGray flex items-center justify-center border border-white/10">
+                        <i class="ph ph-film-strip text-2xl text-themeLime"></i>
+                    </div>
+                    <div>
+                        <p class="font-head text-xl text-white uppercase">Visual Creator</p>
+                        <p class="text-xs text-gray-500">Based in Cairo, Egypt</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -inset-4 bg-themeLime opacity-20 blur-3xl rounded-full"></div>
+                <div class="relative aspect-[4/5] overflow-hidden bg-themeGray grayscale hover:grayscale-0 transition duration-700 ease-out border border-white/10 group">
+                    <img src="https://res.cloudinary.com/dlvgjhuxv/image/upload/v1769532020/profile_efokif.webp" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    
+                    <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black to-transparent w-full">
+                        <div class="font-head text-4xl text-white mix-blend-overlay font-bold opacity-50">CREATOR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-themeLime py-4 overflow-hidden relative rotate-1 scale-105 border-y-4 border-black">
+        <div class="flex gap-8 animate-marquee whitespace-nowrap font-head text-3xl md:text-5xl font-bold text-black uppercase">
+            <span>Video Editing</span> • 
+            <span>Color Grading</span> • 
+            <span>Sound Design</span> • 
+            <span>Motion Graphics</span> • 
+            <span>Event Coverage</span> • 
+            <span>Reels Production</span> • 
+            <span>Video Editing</span> • 
+            <span>Color Grading</span> • 
+            <span>Sound Design</span> • 
+            <span>Motion Graphics</span> •
+        </div>
+    </div>
+
+    
+    <section class="py-20 container mx-auto px-6 border-b border-white/10">
+        <div class="grid md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="font-head text-4xl font-bold text-white uppercase mb-6">Why Work With Me?</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4 items-start">
+                        <span class="text-themeLime font-bold text-xl">01.</span>
+                        <div>
+                            <h4 class="text-white font-bold uppercase mb-1">Speed & Quality</h4>
+                            <p class="text-gray-400 text-sm">Fast turnaround times without compromising the cinematic look.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="text-themeLime font-bold text-xl">02.</span>
+                        <div>
+                            <h4 class="text-white font-bold uppercase mb-1">Social First</h4>
+                            <p class="text-gray-400 text-sm">I understand the algorithms. My edits are designed for retention.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="text-themeLime font-bold text-xl">03.</span>
+                        <div>
+                            <h4 class="text-white font-bold uppercase mb-1">Storytelling</h4>
+                            <p class="text-gray-400 text-sm">It's not just cutting clips; it's about the flow and emotion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-[#111] p-8 flex flex-col justify-center items-center text-center border border-white/5">
+                    <span class="text-5xl font-head font-bold text-white mb-2">50+</span>
+                    <span class="text-gray-500 text-xs uppercase tracking-widest">Projects Done</span>
+                </div>
+                <div class="bg-[#111] p-8 flex flex-col justify-center items-center text-center border border-white/5">
+                    <span class="text-5xl font-head font-bold text-themeLime mb-2">3</span>
+                    <span class="text-gray-500 text-xs uppercase tracking-widest">Years Exp.</span>
+                </div>
+                <div class="bg-[#111] p-8 flex flex-col justify-center items-center text-center border border-white/5 col-span-2">
+                    <span class="text-5xl font-head font-bold text-white mb-2">100%</span>
+                    <span class="text-gray-500 text-xs uppercase tracking-widest">Client Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-themeBlack text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-head text-5xl md:text-7xl font-bold text-white uppercase mb-8">
+                Ready to <span class="text-themeLime">Level Up?</span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="../contact/contact.html" class="border border-white/20 text-white font-head font-bold text-xl px-10 py-4 uppercase hover:border-themeLime hover:text-themeLime transition skew-x-[-10deg]">
+                    <span class="skew-x-[10deg] block">Contact Me</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
