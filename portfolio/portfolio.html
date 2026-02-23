@@ -495,18 +495,38 @@
         document.body.style.overflow = 'hidden';
     }
 
-    function updateLightbox() {
+  function updateLightbox() {
         const item = filteredList[activeIndex];
+        const lbLoader = document.getElementById('lightboxLoader');
+        
+        // 1. إخفاء الصور والفيديو وإظهار اللودر في البداية
         lbImg.classList.add('hidden');
         lbVid.classList.add('hidden');
+        lbLoader.classList.remove('hidden');
         lbVid.pause();
         
         if(item.type === 'image') {
             lbImg.src = item.url;
-            lbImg.classList.remove('hidden');
+            // 2. إخفاء اللودر بمجرد اكتمال تحميل الصورة
+            lbImg.onload = () => {
+                lbLoader.classList.add('hidden');
+                lbImg.classList.remove('hidden');
+            };
         } else {
             lbVid.src = item.url;
-            lbVid.classList.remove('hidden');
+            
+            // 3. إخفاء اللودر بمجرد ما الفيديو يكون جاهز للتشغيل
+            lbVid.oncanplay = () => {
+                lbLoader.classList.add('hidden');
+                lbVid.classList.remove('hidden');
+            };
+            
+            // أمان إضافي: لو الفيديو متحمل في الكاش (موجود مسبقاً) أخفي اللودر فوراً
+            if (lbVid.readyState >= 3) {
+                lbLoader.classList.add('hidden');
+                lbVid.classList.remove('hidden');
+            }
+            
             lbVid.play();
         }
     }
